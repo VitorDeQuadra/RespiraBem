@@ -132,7 +132,7 @@ O AQI é calculado seguindo os **breakpoints da US EPA**, usando o maior valor i
 
 ## 👨‍💻 Autores
 
-Desenvolvido por estudantes do curso de **Engenharia de Software**.
+Desenvolvido por Vitor de Quadra para o curso de **Engenharia de Software**.
 
 ---
 
