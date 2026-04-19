@@ -1,0 +1,644 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --bg2: #161b27;
+  --bg3: #1e2536;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8eaf0;
+  --muted: #8891a8;
+  --accent: #4f8ef7;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --font: 'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.3px;
+}
+
+.logo-icon { font-size: 1.4rem; }
+
+.btn-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  font-family: var(--font);
+}
+
+.btn-location:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== SEARCH ===== */
+.search-section {
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 0 20px;
+  position: relative;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 6px 8px 6px 18px;
+  gap: 10px;
+  transition: border-color 0.2s;
+}
+
+.search-wrapper:focus-within {
+  border-color: var(--accent);
+}
+
+.search-icon { color: var(--muted); flex-shrink: 0; }
+
+#search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: var(--font);
+}
+
+#search-input::placeholder { color: var(--muted); }
+
+.btn-search {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: var(--font);
+  white-space: nowrap;
+}
+
+.btn-search:hover { opacity: 0.85; }
+
+/* Suggestions dropdown */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 20px;
+  right: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+
+.suggestions.hidden { display: none; }
+
+.suggestion-item {
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suggestion-item:hover { background: var(--bg3); }
+.suggestion-item .sug-icon { color: var(--muted); }
+
+/* ===== TOKEN BANNER ===== */
+.token-banner {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+}
+
+.token-banner.hidden { display: none; }
+
+.token-banner-inner {
+  background: rgba(255, 180, 0, 0.08);
+  border: 1px solid rgba(255, 180, 0, 0.25);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.token-banner-inner input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.token-banner-inner button {
+  background: #f5a623;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.88rem;
+}
+
+.token-banner-inner a {
+  color: #f5a623;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.token-banner-inner a:hover { text-decoration: underline; }
+
+/* ===== MAIN ===== */
+.main {
+  max-width: 760px;
+  margin: 32px auto 0;
+  padding: 0 20px 40px;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0;
+  color: var(--muted);
+}
+
+.loading.hidden { display: none; }
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg3);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.error-box {
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.25);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+}
+
+.error-box.hidden { display: none; }
+.error-icon { font-size: 1.4rem; }
+
+/* Welcome */
+.welcome {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.welcome-icon { font-size: 4rem; margin-bottom: 20px; }
+
+.welcome h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  max-width: 400px;
+  margin: 0 auto 28px;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 13px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: var(--font);
+}
+
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:active { transform: scale(0.97); }
+
+/* ===== AQI CARD ===== */
+.aqi-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.aqi-card.hidden { display: none; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.city-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.station-name {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.updated-at {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+.aqi-badge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--aqi-color, #00e400);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--aqi-color, #00e400) 50%, transparent);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+.aqi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.aqi-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* AQI bar */
+.aqi-status-bar {
+  height: 10px;
+  border-radius: 10px;
+  background: linear-gradient(to right,
+    #00e400 0%, #00e400 16.6%,
+    #ffff00 16.6%, #ffff00 33.3%,
+    #ff7e00 33.3%, #ff7e00 50%,
+    #ff0000 50%, #ff0000 66.6%,
+    #8f3f97 66.6%, #8f3f97 83.3%,
+    #7e0023 83.3%, #7e0023 100%
+  );
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.aqi-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  transition: left 0.5s ease;
+}
+
+.aqi-category-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  background: color-mix(in srgb, var(--aqi-color, #00e400) 15%, transparent);
+  color: var(--aqi-color, #00e400);
+  border: 1px solid color-mix(in srgb, var(--aqi-color, #00e400) 30%, transparent);
+}
+
+.aqi-advice {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Pollutants */
+.pollutants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.pollutant-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.pollutant-name {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.pollutant-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pollutant-unit {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Weather */
+.weather-section { margin-bottom: 28px; }
+.weather-section.hidden { display: none; }
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.weather-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.weather-item-icon { font-size: 1.4rem; margin-bottom: 6px; }
+
+.weather-item-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.weather-item-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Dominant */
+.dominant-section { margin-bottom: 8px; }
+.dominant-section.hidden { display: none; }
+
+.dominant-text {
+  display: inline-block;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ===== LEGEND ===== */
+.legend {
+  max-width: 760px;
+  margin: 32px auto 0;
+  padding: 0 20px;
+}
+
+.legend.hidden { display: none; }
+
+.legend h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.83rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+
+.legend-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.legend-item strong { font-weight: 600; }
+.legend-item span { color: var(--muted); font-size: 0.78rem; }
+
+/* ===== PARANÁ CITY CHIPS ===== */
+.pr-cities {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.pr-cities-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.pr-cities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.city-chip {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.city-chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.city-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pr-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pr-shortcuts.hidden { display: none; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .header { padding: 14px 16px; }
+  .logo-text { font-size: 1rem; }
+  .btn-location span { display: none; }
+
+  .search-section { margin-top: 20px; padding: 0 12px; }
+  .suggestions { left: 12px; right: 12px; }
+
+  .main { padding: 0 12px 40px; }
+  .aqi-card { padding: 20px 16px; }
+
+  .card-top { flex-direction: column; gap: 12px; }
+  .aqi-badge { width: 80px; height: 80px; align-self: flex-start; }
+  .aqi-value { font-size: 1.5rem; }
+  .city-name { font-size: 1.3rem; }
+
+  .pollutants-grid { grid-template-columns: repeat(2, 1fr); }
+  .weather-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .legend { padding: 0 12px; }
+  .legend-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .token-banner-inner { flex-direction: column; }
+  .pollutants-grid { grid-template-columns: repeat(2, 1fr); }
+}
