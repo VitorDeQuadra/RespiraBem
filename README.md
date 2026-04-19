@@ -40,18 +40,18 @@ Desenvolvido como projeto da disciplina de **Engenharia de Software**, com ênfa
 
 ```
 ┌─────────────────────────────────────────────────┐
-│  💨 Respira Bem              📍 Minha localização │
+│  💨 Respira Bem           📍 Minha localização │
 ├─────────────────────────────────────────────────┤
-│  🔍 Buscar cidade...                   [Buscar]  │
+│  🔍 Buscar cidade...                  [Buscar]  │
 ├─────────────────────────────────────────────────┤
 │                                                 │
 │  Curitiba                          ╭─────────╮  │
 │  Paraná, Brasil                    │   42    │  │
 │  Atualizado: 19/04/2026 às 14:00   │   AQI   │  │
 │                                    ╰─────────╯  │
-│  ████████░░░░░░░░░░░░░░░░░░░░░░  Boa           │
+│  ████████░░░░░░░░░░░░░░░░░░░░░░  Boa            │
 │                                                 │
-│  PM2.5   PM10   O₃   NO₂   SO₂   CO   UV       │
+│  PM2.5   PM10   O₃   NO₂   SO₂   CO   UV        │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -76,7 +76,7 @@ Por ser uma aplicação front-end pura, não precisa de servidor nem instalaçã
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/seu-usuario/app-qualidade-ar.git
+git clone https://github.com/VitorDeQuadra/RespiraBem
 
 # 2. Abra o arquivo no navegador
 # Basta dar dois cliques em index.html
